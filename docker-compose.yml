@@ -1,0 +1,19 @@
+x-dynamo-env: &dynamo
+  DYNAMODB_ENDPOINT: http://dynamodb:8000
+  AWS_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: local      # dummy values, only for DynamoDB Local
+  AWS_SECRET_ACCESS_KEY: local
+
+services:
+  dynamodb:
+    image: amazon/dynamodb-local
+    command: -jar DynamoDBLocal.jar -inMemory -sharedDb
+  backend:
+    build: ./backend
+    env_file: .env
+    environment: *dynamo
+    depends_on: [dynamodb]
+  frontend:
+    build: ./frontend
+    ports: ["80:80"]
+    depends_on: [backend]
