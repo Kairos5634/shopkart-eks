@@ -1,0 +1,7 @@
+namespace: staging
+resources:
+  - ../../base
+configMapGenerator:
+  - name: shopkart
+    literals:
+      - tablePrefix=shopkart-staging
