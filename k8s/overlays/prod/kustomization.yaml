@@ -1,0 +1,7 @@
+namespace: prod
+resources:
+  - ../../base
+configMapGenerator:
+  - name: shopkart
+    literals:
+      - tablePrefix=shopkart-prod
