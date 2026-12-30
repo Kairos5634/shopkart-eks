@@ -63,5 +63,20 @@ pipeline {
         '''
       }
     }
+    stage('Deploy to staging') {
+      when { branch 'develop' }
+      steps {
+        sh 'aws eks update-kubeconfig --name shopkart && bash k8s/deploy.sh staging $TAG'
+      }
+    }
+    stage('Deploy to production') {
+      when { branch 'main' }
+      steps {
+        timeout(time: 15, unit: 'MINUTES') {
+          input message: "Deploy ${env.TAG} to production?", ok: 'Deploy'
+        }
+        sh 'aws eks update-kubeconfig --name shopkart && bash k8s/deploy.sh prod $TAG'
+      }
+    }
   }
 }
