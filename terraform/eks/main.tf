@@ -89,8 +89,8 @@ resource "aws_eks_node_group" "this" {
   subnet_ids      = data.terraform_remote_state.cicd.outputs.private_subnet_ids
   instance_types  = ["m7i-flex.large"]
   scaling_config {
-    desired_size = 2
-    min_size     = 2
+    desired_size = 1
+    min_size     = 1
     max_size     = 2
   }
   depends_on = [aws_iam_role_policy_attachment.node]

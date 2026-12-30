@@ -14,3 +14,4 @@ COPY --from=sonarsource/sonar-scanner-cli:latest /opt/sonar-scanner /opt/sonar-s
 RUN ln -s /opt/sonar-scanner/bin/sonar-scanner /usr/local/bin/sonar-scanner
 RUN curl -sSf https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/aws.zip \
  && unzip -q /tmp/aws.zip -d /tmp && /tmp/aws/install && rm -rf /tmp/aws /tmp/aws.zip
+RUN curl -sSfLo /usr/local/bin/kubectl "https://dl.k8s.io/release/$(curl -sSfL https://dl.k8s.io/release/stable-1.36.txt)/bin/linux/amd64/kubectl" && chmod +x /usr/local/bin/kubectl
